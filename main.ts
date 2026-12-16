@@ -181,6 +181,8 @@ await runBars({
         buyUsd(s.symbol, Math.min(equity * 0.24 - current, equity * 0.12));
       }
     } else if (med6 < -0.025 && held.length > 1) {
+      // Hourly on purpose: in a fast slide, shedding the weakest holding each bar
+      // de-risks faster than the 12-bar rotation, and dev-window tests preferred it.
       const weakest = held.filter((s) => !stopped.has(s))
         .sort((a, b) => (bySymbol.get(a)?.score ?? 0) - (bySymbol.get(b)?.score ?? 0))[0];
       if (weakest) sellAll(weakest);
